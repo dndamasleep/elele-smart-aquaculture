@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>elele</title>
+<style>
+:root{--deep:#0E3B43;--water:#2F8FA3;--mist:#EAF4F2;--ink:#14272B;--muted:#5F7479;--line:#D3E3E0;--ok:#2E8B57;--okbg:#E4F4EB;--warn:#B77900;--warnbg:#FFF3D6;--bad:#B93A2E;--badbg:#FCE6E3;--sh:0 2px 4px rgba(14,59,67,.08),0 10px 26px rgba(14,59,67,.08)}
+*{box-sizing:border-box}html,body{margin:0}html{background:var(--mist)}
+body{font-family:'Segoe UI',system-ui,Arial,sans-serif;font-size:17px;color:var(--ink);background:var(--mist);display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh;line-height:1.5}
+h1,h2,h3{font-family:Georgia,serif;color:var(--deep);margin:0}
+nav{background:var(--deep);color:#fff;padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{display:flex;gap:10px;align-items:center;font-family:Georgia,serif;font-size:22px;font-weight:700;margin-bottom:4px}
+.logo svg{width:44px;flex:none}
+.sub{font-size:12.5px;opacity:.75;margin-bottom:14px}
+.lang{display:flex;gap:4px;margin-bottom:14px}
+.lang button{flex:1;padding:7px 2px;font-size:13px;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;border-radius:8px;cursor:pointer}
+.lang button.on{background:#fff;color:var(--deep);font-weight:700}
+.nb{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;color:#d8eef0;padding:12px;border-radius:12px;font:inherit;cursor:pointer;margin-top:3px}
+.nb span{font-size:22px}.nb:hover{background:rgba(255,255,255,.1)}.nb.on{background:#fff;color:var(--deep);font-weight:700}
+main{padding:32px clamp(18px,3.5vw,56px) 70px;width:100%;min-width:0}
+section{display:none}section.on{display:block}
+h2{font-size:30px;margin-bottom:6px}.lead{color:var(--muted);margin:0 0 20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--sh);margin-bottom:18px}
+.card h3{font-size:19px;margin-bottom:10px}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
+.hero{background:linear-gradient(160deg,#0E3B43,#1D7585);border-radius:22px;padding:28px 30px 90px;color:#fff;position:relative;overflow:hidden;margin-bottom:18px}
+.hero h1{color:#fff;font-size:clamp(26px,3.2vw,42px);line-height:1.12;max-width:24ch}.hero .fish{left:auto;right:9%;bottom:46px;width:100px;height:auto}.card p{max-width:80ch}
+.hero p{margin:10px 0 0;opacity:.9;font-size:18px}
+.hero svg{position:absolute;left:0;bottom:0;width:100%;height:90px}
+.tile{background:#fff;border:2px solid var(--line);border-radius:20px;padding:20px 12px;text-align:center;cursor:pointer;font:inherit;color:var(--deep);box-shadow:var(--sh)}
+.tile:hover{border-color:var(--water);transform:translateY(-2px)}
+.tile span{display:block;font-size:46px;line-height:1.1}.tile b{display:block;margin-top:6px;font-size:17px}
+.fact{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.fact b{display:block;font-family:Georgia,serif;font-size:22px;color:var(--deep)}.fact small{color:var(--muted)}
+label{display:block;font-weight:600;margin-bottom:14px}
+input{display:block;width:100%;margin-top:6px;padding:12px;border:2px solid var(--line);border-radius:12px;font:inherit;font-size:20px}
+input:focus,button:focus-visible{outline:3px solid rgba(47,143,163,.4);border-color:var(--water)}
+.q{font-weight:700;margin:4px 0 8px}
+.choices{display:flex;gap:10px;margin-bottom:16px}
+.ch{flex:1;border:2px solid var(--line);background:#fff;border-radius:16px;padding:10px 4px;font:inherit;cursor:pointer;text-align:center;color:var(--ink)}
+.ch .ic{display:block;font-size:34px;line-height:1.1}.ch b{display:block;font-size:15px}.ch small{color:var(--muted);font-size:12.5px}
+.ch.on{border-color:var(--water);background:#E3F3F6;box-shadow:0 0 0 3px rgba(47,143,163,.2)}
+details{margin-top:6px}summary{cursor:pointer;color:var(--water);font-weight:600;margin-bottom:10px}
+.result{background:linear-gradient(180deg,#F4FBFA,#E6F4F3);border-radius:18px;padding:18px}
+.big{font-family:Georgia,serif;font-size:48px;color:var(--deep);line-height:1}.big small{font-size:17px;font-family:'Segoe UI',sans-serif;color:var(--muted)}
+.meals{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:10px;margin:14px 0}
+.meal{background:#fff;border-radius:14px;padding:10px 4px;text-align:center;border:1px solid var(--line)}
+.meal i{display:block;font-style:normal;font-size:30px}.meal b{display:block;color:var(--water)}.meal small{color:var(--muted)}
+.chip{display:inline-block;padding:3px 12px;border-radius:99px;font-weight:700;font-size:14px}
+.c0{background:var(--okbg);color:var(--ok)}.c1{background:var(--warnbg);color:var(--warn)}.c2{background:var(--badbg);color:var(--bad)}
+.wrow{padding:14px 0;border-bottom:1px solid var(--line)}.wrow:last-child{border:0}
+.wrow .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.wrow p{margin:6px 0 0;font-size:15.5px}
+.gauge{height:12px;border-radius:99px;position:relative;margin:10px 0 2px}
+.gauge i{position:absolute;top:-4px;width:6px;height:20px;background:var(--deep);border:2px solid #fff;border-radius:4px;transform:translateX(-50%)}
+.banner{border-radius:16px;padding:14px 16px;font-weight:700;margin-bottom:10px;font-size:18px}
+.small{font-size:14px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.col{border-radius:16px;padding:16px;background:#F4FBFA;border:1px solid var(--line)}
+.col h3{margin-bottom:8px}.ln{display:flex;justify-content:space-between;padding:4px 0}
+.pb{height:16px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:8px}.pb i{display:block;height:100%;border-radius:99px}
+.extra{margin-top:14px;padding:14px;border-radius:16px;background:var(--okbg);text-align:center;font-weight:700}
+.extra b{display:block;font-size:28px;font-family:Georgia,serif}.neg{background:var(--badbg)}
+.gh{display:flex;gap:12px;align-items:center;margin-bottom:8px}.gh span{font-size:38px}
+.card ul{margin:0;padding-left:20px}.card li{margin:5px 0}
+.check{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;font-weight:500}
+.check input{width:26px;height:26px;margin:0;flex:none}
+.check input:checked+span{text-decoration:line-through;color:var(--muted)}
+.bar{height:14px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .25s}
+.plain{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 16px;font:inherit;cursor:pointer;color:var(--deep)}
+.callout{background:var(--warnbg);border-radius:14px;padding:14px;font-size:15.5px}
+.amhi{border:2px solid #E0A526;background:#FFFBF0}.am{display:flex;gap:12px;padding:14px;border:1px solid var(--line);border-radius:16px;background:#fff}.am .ic{font-size:38px;line-height:1}.am b{display:block}.am p{margin:3px 0 0;font-size:15.5px}.lvl{background:#E3F3F6;color:var(--deep);font-size:12.5px;margin-left:6px;vertical-align:middle}
+.bubble{background:#DCF8C6;border-radius:16px 16px 4px 16px;padding:14px 16px;white-space:pre-wrap;font-size:16px;margin:12px 0;max-width:540px;box-shadow:var(--sh)}.btns{display:flex;gap:10px;flex-wrap:wrap}.wa{display:inline-block;background:#25D366;color:#fff;font-weight:700;text-decoration:none;padding:11px 18px;border-radius:12px}
+.trow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}.pv{list-style:none;padding:0!important}.pv li{padding:8px 0;border-bottom:1px solid var(--line)}
+#r_tbl{width:100%;border-collapse:collapse;min-width:700px}#r_tbl th,#r_tbl td{padding:6px;text-align:left;border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle}#r_tbl th{color:var(--deep);background:var(--mist)}#r_tbl input{font-size:16px;padding:8px;margin:0;min-width:84px}
+.rch{display:flex;gap:6px;align-items:flex-start;margin:14px 0 4px}.rcol{flex:1;display:flex;flex-direction:column;min-width:0;font-size:11px;text-align:center;color:var(--muted)}.rpos,.rneg{display:flex;flex-direction:column;align-items:stretch}.rpos{justify-content:flex-end}.rneg{justify-content:flex-start;border-top:1px solid var(--muted)}.rpos i,.rneg i{display:block;width:100%;border-radius:6px}.rpos span,.rneg span{font-size:10px;line-height:14px;white-space:nowrap}
+a{color:#17606c}
+.mtop{display:none;background:var(--deep);color:#fff;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;position:sticky;top:0;z-index:15}
+.mtop .logo{font-size:21px;margin:0}.mtop .logo svg{width:34px}.mtop .lang{margin:0;flex:none}.mtop .lang button{flex:none;padding:6px 10px}
+@media(min-width:1400px){body{font-size:18px}}
+@media(max-width:860px){
+ body{display:block;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+ nav{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;z-index:20;display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));overflow:visible;box-shadow:0 -4px 16px rgba(0,0,0,.25)}
+ nav .logo,nav .sub,nav .lang{display:none}
+ .nb{flex:1;flex-direction:column;justify-content:center;gap:1px;width:auto;margin:0;padding:6px 2px;text-align:center;font-size:12px;border-radius:12px}
+ .nb span{font-size:24px}
+ .mtop{display:flex}
+ main{padding:14px 14px 30px}
+ h2{font-size:25px}
+ .hero{padding:20px 18px 84px}.hero p{font-size:16px}.hero .fish{width:70px;bottom:40px}
+ .two{grid-template-columns:1fr}
+ .big{font-size:42px}
+}
+@media(max-width:420px){.choices{gap:6px}.ch{padding:8px 2px}.ch .ic{font-size:24px}.ch b{font-size:14px}.ch small{font-size:11.5px}.tile span{font-size:38px}.tile b{font-size:15px}.nb{font-size:10.5px}.nb span{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.gxs{display:flex;align-items:center;gap:8px;margin:20px 0 8px;font-size:18px}.gxs b{display:inline-flex;width:26px;height:26px;border-radius:50%;background:#2F8FA3;color:#fff;align-items:center;justify-content:center;font-size:14px}.gxbig{text-align:center;font-size:15px}.gxbig b{display:block;font-size:34px;line-height:1.2}.gxb{display:flex;height:28px;border-radius:8px;overflow:hidden;background:#EAF2F0;margin:4px 0 8px}.gxb i{display:block;height:100%}.gxl{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);margin-bottom:12px}.gxl u{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;text-decoration:none}.gxlad{position:relative;height:90px;margin:8px 4px 4px}.gxlad .tr{position:absolute;left:0;right:0;top:38px;height:12px;border-radius:6px;background:linear-gradient(90deg,#C9473B var(--c),#2E8B57 var(--c))}.gxlad .mk{position:absolute;transform:translateX(-50%);text-align:center;font-size:11px;line-height:1.2;white-space:nowrap}.gxlad .mk b{display:block;font-size:13px}.gxlad .mk:after{content:'';position:absolute;left:50%;width:2px;height:12px;background:#0E3B43}.gxlad .up{top:0}.gxlad .up:after{top:30px}.gxlad .dn{top:56px}.gxlad .dn:after{top:-6px}
+</style>
+</head>
+<body>
+<nav aria-label="Menu">
+ <div class="logo"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M4 20C16 2 38 2 48 20 38 38 16 38 4 20z" fill="#7FD1DF"/><path d="M46 20l16-12v24z" fill="#7FD1DF"/><circle cx="16" cy="17" r="3" fill="#0E3B43"/></svg><span data-i="brand"></span></div>
+ <div class="sub" data-i="brandsub"></div>
+ <div class="lang"><button data-l="0">English</button><button data-l="1">Indonesia</button><button data-l="2">Melayu</button></div>
+ <button class="nb on" data-v="home"><span>🏠</span><em data-i="n_home" style="font-style:normal"></em></button>
+ <button class="nb" data-v="feed"><span>🍽️</span><em data-i="n_feed" style="font-style:normal"></em></button>
+ <button class="nb" data-v="water"><span>💧</span><em data-i="n_water" style="font-style:normal"></em></button>
+ <button class="nb" data-v="money"><span>💰</span><em data-i="n_money" style="font-style:normal"></em></button>
+ <button class="nb" data-v="ideas"><span>💡</span><em data-i="n_ideas" style="font-style:normal"></em></button>
+ <button class="nb" data-v="check"><span>✅</span><em data-i="n_check" style="font-style:normal"></em></button>
+</nav>
+<header class="mtop"><div class="logo"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M4 20C16 2 38 2 48 20 38 38 16 38 4 20z" fill="#7FD1DF"/><path d="M46 20l16-12v24z" fill="#7FD1DF"/><circle cx="16" cy="17" r="3" fill="#0E3B43"/></svg><span data-i="brand"></span></div>
+ <div class="lang"><button data-l="0">English</button><button data-l="1">Indonesia</button><button data-l="2">Melayu</button></div></header>
+<main>
+<section id="home" class="on">
+ <div class="hero"><h1 data-i="h_title"></h1><p data-i="h_sub"></p>
+  <svg viewBox="0 0 800 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40q50-30 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0V90H0z" fill="rgba(255,255,255,.14)"/><path d="M0 60q50-26 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0V90H0z" fill="rgba(255,255,255,.2)"/></svg><svg class="fish" viewBox="0 0 64 40" aria-hidden="true"><path d="M4 20C16 2 38 2 48 20 38 38 16 38 4 20z" fill="#BFEAF2"/><path d="M46 20l16-12v24z" fill="#BFEAF2"/><circle cx="16" cy="17" r="3" fill="#0E3B43"/></svg></div>
+ <div class="grid g4" style="margin-bottom:18px">
+  <button class="tile" data-go="feed"><span>🍽️</span><b data-i="t_feed"></b></button>
+  <button class="tile" data-go="water"><span>💧</span><b data-i="t_water"></b></button>
+  <button class="tile" data-go="money"><span>💰</span><b data-i="t_money"></b></button>
+  <button class="tile" data-go="ideas"><span>💡</span><b data-i="t_ideas"></b></button>
+ </div>
+ <div class="grid g4" style="margin-bottom:18px">
+  <div class="fact">🌡️<b>25–30 °C</b><small data-i="f1"></small></div>
+  <div class="fact">🧪<b>pH 6.5–8</b><small data-i="f2"></small></div>
+  <div class="fact">🥣<b>3–6%</b><small data-i="f3"></small></div>
+  <div class="fact">🫧<b>≤ 0.1</b><small data-i="f4"></small></div>
+ </div>
+ <div class="card"><h3 data-i="e_title"></h3><p data-i="e_text" style="margin:0"></p></div>
+ <p class="small" data-i="guide_note"></p>
+</section>
+
+<section id="feed">
+ <h2 data-i="feed_title"></h2><p class="lead" data-i="feed_sub"></p>
+ <div class="grid g2">
+  <div class="card">
+   <label><span data-i="q_n"></span><input id="f_n" type="number" inputmode="numeric" value="3000" min="1"></label>
+   <div class="q" data-i="q_size"></div><div class="choices" id="c_size"></div>
+   <div class="q" data-i="q_warm"></div><div class="choices" id="c_temp"></div>
+   <div class="q" data-i="q_eat"></div><div class="choices" id="c_eat"></div>
+   <details><summary data-i="exact"></summary><label><span data-i="exact2"></span><input id="f_w" type="number" inputmode="numeric" min="1" placeholder="—"></label></details>
+  </div>
+  <div class="card"><div class="result" id="f_out"></div></div>
+ </div>
+ <div class="card" id="timer"><h3>⏰ <span data-i="tm_t"></span></h3><p class="small" data-i="tm_sub"></p>
+  <div class="grid g2"><label><span data-i="tm_t1"></span><input id="f_t1" type="time" value="07:00"></label><label><span data-i="tm_t2"></span><input id="f_t2" type="time" value="18:00"></label></div>
+  <p><button class="plain" id="tm_alert" data-i="tm_alert"></button> <span class="small" data-i="tm_keep"></span></p>
+  <div id="tm_body"></div></div>
+</section>
+
+<section id="water">
+ <h2 data-i="wt"></h2><p class="lead" data-i="wsub"></p>
+ <div class="grid g2">
+  <div class="card">
+   <label>🧪 <span data-i="p_ph"></span><input id="w_ph" type="number" step="0.1" inputmode="decimal" value="7.2"></label>
+   <label>🌡️ <span data-i="p_t"></span><input id="w_t" type="number" step="0.5" inputmode="decimal" value="28"></label>
+   <label>🫧 <span data-i="p_do"></span><input id="w_do" type="number" step="0.1" inputmode="decimal" value="4"></label>
+   <label>☁️ <span data-i="p_nh"></span><input id="w_nh" type="number" step="0.01" inputmode="decimal" value="0.05"></label>
+   <p class="small" data-i="gulp" style="margin:0"></p>
+  </div>
+  <div class="card"><div id="w_banner"></div><div id="w_rows"></div></div>
+ </div>
+ <div class="card" id="amm"></div>
+</section>
+
+<section id="money">
+ <h2 data-i="m_title"></h2><p class="lead" data-i="m_sub"></p>
+ <div class="choices" id="c_cur" style="max-width:260px"></div>
+ <h3 class="gxs"><b>1</b> <span data-i="ms1"></span></h3><div class="card">
+  <div class="grid g2">
+   <label><span data-i="q_n"></span><input id="p_n" type="text" inputmode="decimal" value="5000"></label>
+   <label><span data-i="m_sell"></span><input id="p_pp" type="text" inputmode="decimal"></label>
+   <label><span data-i="m_feed"></span><input id="p_fp" type="text" inputmode="decimal"></label>
+   <label><span data-i="m_mk"></span><small data-i="m_mk_h" style="display:block;font-weight:400;color:var(--muted);font-size:13px"></small><input id="p_mk" type="text" inputmode="decimal"></label>
+  </div>
+  <details><summary data-i="m_more"></summary><div class="grid g2">
+   <label><span data-i="m_sr"></span><small data-i="m_sr_h" style="display:block;font-weight:400;color:var(--muted);font-size:13px"></small><input id="p_sr" type="number" value="90"></label>
+   <label><span data-i="m_hw"></span><input id="p_hw" type="number" value="120"></label>
+   <label><span data-i="m_fcr"></span><small data-i="m_fcr_h" style="display:block;font-weight:400;color:var(--muted);font-size:13px"></small><input id="p_fcr" type="text" inputmode="decimal" value="1.2"></label>
+   <label><span data-i="m_seed"></span><input id="p_sp" type="text" inputmode="decimal"></label>
+   <label><span data-i="m_oth"></span><small data-i="m_oth_h" style="display:block;font-weight:400;color:var(--muted);font-size:13px"></small><input id="p_oc" type="text" inputmode="decimal"></label>
+   </div></details>
+ </div>
+ <h3 class="gxs"><b>2</b> <span data-i="ms2"></span></h3><div class="card" id="p_out"></div>
+<div style="display:none"><div class="card"><h3>💵 <span data-i="s1_t"></span></h3><p class="small" data-i="s1_sub"></p>
+  <label style="max-width:360px"><span data-i="s_ask"></span><input id="s_pp" type="text" inputmode="decimal"></label>
+  <div id="s1_out"></div></div>
+ </div>
+<h3 class="gxs"><b>3</b> <span data-i="ms3"></span></h3><details class="card"><summary data-i="s_go"></summary><div class="card"><h3>🗓️ <span data-i="s2_t"></span></h3><p class="small" data-i="s2_sub"></p>
+  <div class="grid g2"><label><span data-i="s_w0"></span><input id="s_w0" type="number" inputmode="decimal" value="60"></label>
+  <label><span data-i="s_w1"></span><input id="s_w1" type="number" inputmode="decimal" value="90"></label></div>
+  <div id="s2_out"></div></div>
+ <div class="card"><h3>💬 <span data-i="s3_t"></span></h3><p class="small" data-i="s3_sub"></p>
+  <div class="grid g2"><label><span data-i="s_farm"></span><input id="s_farm" type="text"></label>
+  <label><span data-i="s_tel"></span><input id="s_tel" type="tel" inputmode="tel"></label></div>
+  <label class="check" style="margin:0 0 6px"><input type="checkbox" id="s_rec"><span data-i="s_rec"></span></label>
+  <div class="bubble" id="s_msg"></div>
+  <div class="btns"><button class="plain" id="s_copy" data-i="s_copy"></button><a class="wa" id="s_wa" target="_blank" rel="noopener" href="#" data-i="s_wa"></a></div></div></details>
+ <div class="card" id="rec"><h3>📒 <span data-i="r_t"></span></h3><p class="small" data-i="r_sub"></p><div id="r_warn"></div>
+  <p class="small" id="r_cur"></p><p class="small" id="r_empty" data-i="r_empty"></p>
+  <div style="overflow-x:auto"><table id="r_tbl"></table></div><div id="r_chart"></div><div id="r_surv"></div>
+  <div class="btns" style="margin-top:12px"><button class="plain" id="r_add" data-i="r_add"></button><button class="plain" id="r_csv" data-i="r_csv"></button><button class="plain" id="r_bk" data-i="r_bk"></button><button class="plain" id="r_rs" data-i="r_rs"></button><a class="wa" id="r_sh" target="_blank" rel="noopener" href="#" data-i="r_sh"></a></div>
+  <input type="file" id="r_file" accept=".json,application/json" style="display:none">
+  <p class="small" id="r_saved" style="margin-bottom:4px"></p><p class="small" style="margin:4px 0" data-i="r_note"></p><p class="small" style="margin:4px 0" data-i="r_fnote"></p></div>
+</section>
+
+<section id="ideas">
+ <h2 data-i="n_ideas"></h2><p class="lead" data-i="ideas_sub"></p>
+ <div class="grid g2" id="idea_grid"></div>
+ <details class="card"><summary data-i="src"></summary><ul class="small">
+  <li><a href="https://www.digitalnewsasia.com/startups/indonesia-efishery-raises-undisclosed-pre-seriesa-funding" target="_blank" rel="noopener">Digital News Asia – eFishery smart feeder</a></li>
+  <li><a href="https://techcrunch.com/?p=2566150" target="_blank" rel="noopener">TechCrunch – eFishery</a></li>
+  <li><a href="https://openlibrary.telkomuniversity.ac.id/pustaka/files/208456/bab1/rancang-bangun-pakan-otomatis-budidaya-lele-intensif-berbasis-internet-of-things.pdf" target="_blank" rel="noopener">Telkom University – lele IoT feeder</a></li>
+  <li><a href="https://ejournal.unitomo.ac.id/index.php/perikanan/article/download/3217/1984" target="_blank" rel="noopener">TECHNO-FISH – feed protein trial</a></li></ul></details>
+</section>
+
+<section id="check">
+ <h2 data-i="t_check"></h2><p class="lead" data-i="c_sub"></p>
+ <div class="card"><b id="c_txt"></b><div class="bar"><i id="c_bar"></i></div><div id="c_list"></div>
+ <p><button class="plain" id="c_reset" data-i="c_reset"></button></p></div>
+</section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+/* Words: [English, Indonesian, Malay] */
+const T={
+brand:['elele','elele','elele'],
+brandsub:['Easy help for catfish farmers','Bantuan mudah untuk pembudidaya lele','Panduan mudah untuk penternak ikan keli'],
+n_home:['Home','Beranda','Utama'],n_feed:['Feed','Pakan','Makanan'],n_water:['Water','Air','Air'],n_money:['Money','Uang','Wang'],n_ideas:['Ideas','Ide','Idea'],n_check:['To-do','Tugas','Tugasan'],
+h_title:['Healthy fish. Clean water. More money.','Ikan sehat. Air bersih. Untung lebih banyak.','Ikan sihat. Air bersih. Untung lebih banyak.'],
+h_sub:['Tap a picture to start.','Tekan gambar untuk mulai.','Tekan gambar untuk mula.'],
+t_feed:['How much feed today?','Berapa pakan hari ini?','Berapa makanan hari ini?'],
+t_water:['Is my water OK?','Apakah air saya aman?','Adakah air saya selamat?'],
+t_money:['How much can I earn?','Berapa untung saya?','Berapa untung saya?'],
+t_ideas:['Ideas to grow','Ide untuk berkembang','Idea untuk maju'],
+t_check:['Daily to-do list','Daftar tugas harian','Senarai tugasan harian'],
+f1:['Best water warmth','Suhu air terbaik','Suhu air terbaik'],f2:['Safe acidity','Keasaman aman','Keasidan selamat'],
+f3:['of fish weight, fed each day','dari berat ikan, tiap hari','daripada berat ikan, sehari'],f4:['Ammonia limit (ppm)','Batas amonia (ppm)','Had amonia (ppm)'],
+e_title:['About elele','Tentang elele','Tentang elele'],
+e_text:['elele is a simple guide for catfish farmers. Test any big claim on your own pond.','elele adalah panduan sederhana untuk pembudidaya lele. Uji setiap klaim besar di kolam Anda sendiri.','elele ialah panduan mudah untuk penternak ikan keli. Uji setiap dakwaan besar di kolam anda sendiri.'],
+guide_note:['Numbers are a guide. Please ask your local fish officer too.','Angka hanya panduan. Tanyakan juga ke penyuluh perikanan setempat.','Angka hanya panduan. Tanya juga pegawai perikanan tempatan.'],
+feed_title:['Feed today','Pakan hari ini','Makanan hari ini'],feed_sub:['Tap the pictures that fit your pond.','Tekan gambar yang cocok dengan kolam Anda.','Tekan gambar yang sesuai dengan kolam anda.'],
+q_n:['How many fish?','Berapa ekor ikan?','Berapa ekor ikan?'],q_size:['How big are the fish?','Seberapa besar ikannya?','Sebesar mana ikan itu?'],
+s_small:['Small','Kecil','Kecil'],h_small:['under 50 g','di bawah 50 g','bawah 50 g'],s_med:['Medium','Sedang','Sederhana'],h_med:['50–150 g','50–150 g','50–150 g'],s_big:['Big','Besar','Besar'],h_big:['over 150 g','di atas 150 g','atas 150 g'],
+q_warm:['How warm is the water?','Seberapa hangat airnya?','Sehangat mana air itu?'],
+w_cool:['Cool','Sejuk','Sejuk'],hw_cool:['under 25 °C','di bawah 25 °C','bawah 25 °C'],w_ok:['Normal','Normal','Biasa'],hw_ok:['25–30 °C','25–30 °C','25–30 °C'],w_hot:['Hot','Panas','Panas'],hw_hot:['over 30 °C','di atas 30 °C','atas 30 °C'],
+q_eat:['How was the last meal?','Bagaimana makan terakhir?','Bagaimana waktu makan terakhir?'],
+e_fast:['Eaten fast','Habis cepat','Habis cepat'],e_norm:['Eaten slowly','Habis pelan','Habis perlahan'],e_left:['Food left','Ada sisa','Ada sisa'],
+exact:['Know the exact weight? (optional)','Tahu berat pastinya? (boleh kosong)','Tahu berat tepat? (boleh kosong)'],exact2:['Average grams per fish','Rata-rata gram per ikan','Purata gram seekor'],
+r_kg:['kg of feed today','kg pakan hari ini','kg makanan hari ini'],r_each:['g each','g tiap kali','g setiap kali'],r_prot:['Feed protein','Protein pakan','Protein makanan'],r_water:['Water','Air','Air'],
+wq0:['Not checked yet','Belum dicek','Belum disemak'],wq1:['Good','Baik','Baik'],wq2:['Careful: less feed','Hati-hati: pakan dikurangi','Hati-hati: makanan dikurangkan'],wq3:['Danger: no feed','Bahaya: jangan beri pakan','Bahaya: jangan beri makanan'],
+r_stop:['Water is in danger. Do not feed. Fix the water first.','Air berbahaya. Jangan beri pakan. Perbaiki air dulu.','Air berbahaya. Jangan beri makanan. Baiki air dahulu.'],
+tip1:['Feed slowly. Stop when fish stop coming up.','Beri pelan-pelan. Berhenti saat ikan tidak naik lagi.','Beri perlahan-lahan. Berhenti bila ikan tidak naik lagi.'],
+tip2:['Weigh 30 fish every 2 weeks. As fish grow, feed grows.','Timbang 30 ikan tiap 2 minggu. Ikan tumbuh, pakan bertambah.','Timbang 30 ikan setiap 2 minggu. Ikan membesar, makanan bertambah.'],
+tip3:['Amount is adjusted for water, weather and appetite.','Jumlah disesuaikan dengan air, cuaca dan nafsu makan.','Jumlah disesuaikan dengan air, cuaca dan selera makan.'],
+wt:['Is my water OK?','Apakah air saya aman?','Adakah air saya selamat?'],wsub:['Type the numbers from your test kit.','Isi angka dari alat tes Anda.','Isi angka daripada alat ujian anda.'],
+p_ph:['Acidity (pH)','Keasaman (pH)','Keasidan (pH)'],p_t:['Warmth (°C)','Suhu (°C)','Suhu (°C)'],p_do:['Oxygen (ppm)','Oksigen (ppm)','Oksigen (ppm)'],p_nh:['Ammonia (ppm)','Amonia (ppm)','Amonia (ppm)'],
+st0:['Good','Baik','Baik'],st1:['Careful','Hati-hati','Berhati-hati'],st2:['Danger','Bahaya','Bahaya'],
+a_ok:['All good.','Semua baik.','Semuanya baik.'],
+a_ph1:['Change ¼ of the water. Feed less.','Ganti ¼ air. Kurangi pakan.','Tukar ¼ air. Kurangkan makanan.'],a_ph2:['Change water slowly, ¼ at a time. Do not rush. Test again.','Ganti air pelan-pelan, ¼ tiap kali. Jangan terburu-buru. Tes lagi.','Tukar air perlahan-lahan, ¼ setiap kali. Jangan tergesa-gesa. Uji semula.'],
+a_t1:['Give shade or shelter. Feed less.','Beri peneduh. Kurangi pakan.','Beri teduhan. Kurangkan makanan.'],a_t2:['Protect the pond from heat or cold. Feed very little.','Lindungi kolam dari panas atau dingin. Beri pakan sedikit saja.','Lindungi kolam daripada panas atau sejuk. Beri makanan sedikit sahaja.'],
+a_do1:['Turn on the pump or aerator. Feed less.','Nyalakan pompa atau aerator. Kurangi pakan.','Hidupkan pam atau aerator. Kurangkan makanan.'],a_do2:['Add air or fresh water now. Do not feed.','Tambah udara atau air baru sekarang. Jangan beri pakan.','Tambah udara atau air segar sekarang. Jangan beri makanan.'],
+a_nh1:['Take out old feed. Change ¼ of the water. Feed less.','Angkat sisa pakan. Ganti ¼ air. Kurangi pakan.','Ambil sisa makanan. Tukar ¼ air. Kurangkan makanan.'],a_nh2:['Change water slowly. Add air. Stop feeding.','Ganti air pelan-pelan. Tambah udara. Hentikan pakan.','Tukar air perlahan-lahan. Tambah udara. Hentikan makanan.'],
+b0:['Water is good. Feed as planned.','Air baik. Beri pakan seperti rencana.','Air baik. Beri makanan seperti dirancang.'],b1:['Be careful. Fix the yellow items. Feed less.','Hati-hati. Perbaiki yang kuning. Kurangi pakan.','Berhati-hati. Baiki yang kuning. Kurangkan makanan.'],b2:['Danger! Fix the red items before feeding.','Bahaya! Perbaiki yang merah sebelum memberi pakan.','Bahaya! Baiki yang merah sebelum memberi makanan.'],
+am_t:['Ammonia too high? Other ways to help','Amonia terlalu tinggi? Cara lain untuk membantu','Amonia terlalu tinggi? Cara lain untuk membantu'],
+am_sub:['Changing water is not the only way. Pick what fits your farm.','Ganti air bukan satu-satunya cara. Pilih yang cocok untuk kolam Anda.','Menukar air bukan satu-satunya cara. Pilih yang sesuai untuk ladang anda.'],
+am_first:['First: feed less and take out old feed. This is always the fastest help.','Pertama: kurangi pakan dan angkat sisa pakan. Ini selalu bantuan tercepat.','Dahulu: kurangkan makanan dan ambil sisa makanan. Ini sentiasa bantuan paling pantas.'],
+am_more:['👇 More ways below.','👇 Cara lain di bawah.','👇 Cara lain di bawah.'],
+lv1:['Easy','Mudah','Mudah'],lv2:['Medium','Sedang','Sederhana'],lv3:['Advanced','Lanjutan','Lanjutan'],
+am1:['Floating plants (kangkung)','Tanaman apung (kangkung)','Tumbuhan terapung (kangkung)'],
+am1d:['Grow kangkung on a floating raft. The roots take ammonia from the water. Start small, about one tenth of the pond.','Tanam kangkung di rakit apung. Akarnya menyerap amonia dari air. Mulai kecil, sekitar sepersepuluh kolam.','Tanam kangkung di atas rakit terapung. Akarnya menyerap amonia daripada air. Mulakan kecil, kira-kira sepersepuluh kolam.'],
+am2:['Zeolite','Zeolit','Zeolit'],
+am2d:['A natural stone that soaks up ammonia. Put it in a bag or filter. Follow the shop label.','Batu alam yang menyerap amonia. Taruh di kantong atau filter. Ikuti petunjuk di kemasan.','Batu semula jadi yang menyerap amonia. Letak dalam beg atau penapis. Ikut arahan pada label.'],
+am3:['Pond probiotics','Probiotik kolam','Probiotik kolam'],
+am3d:['Good bacteria that break down ammonia and waste. Buy a fish-pond product. Follow the label.','Bakteri baik yang menguraikan amonia dan kotoran. Beli produk khusus kolam ikan. Ikuti petunjuk di kemasan.','Bakteria baik yang menguraikan amonia dan kotoran. Beli produk khas kolam ikan. Ikut arahan pada label.'],
+am4:['Biofloc system','Sistem bioflok','Sistem biofloc'],
+am4d:['Clumps of good bacteria clean the water, so you change less water. Needs strong air 24 hours a day. Ask your fish officer first.','Gumpalan bakteri baik membersihkan air, jadi air jarang diganti. Butuh aerasi kuat 24 jam. Tanyakan penyuluh perikanan dulu.','Gumpalan bakteria baik membersihkan air, jadi air jarang ditukar. Perlukan udara kuat 24 jam sehari. Tanya pegawai perikanan dahulu.'],
+n_sell:['Sell','Jual','Jual'],t_sell:['Sell for a better price','Jual dengan harga lebih baik','Jual dengan harga lebih baik'],
+sell_sub:['Know your lowest price, plan your harvest date, and message buyers.','Tahu harga terendah, rencanakan tanggal panen, dan kirim pesan ke pembeli.','Tahu harga terendah, rancang tarikh tuai, dan hantar mesej kepada pembeli.'],
+s1_t:['Your lowest price','Harga terendah Anda','Harga terendah anda'],s1_sub:['Worked out from the numbers on the Money page.','Dihitung dari angka di halaman Uang.','Dikira daripada angka di halaman Wang.'],
+s_ask:['Your asking price per kg','Harga jual Anda per kg','Harga jual anda sekilo'],s_cost:['Cost to raise 1 kg of fish','Biaya membesarkan 1 kg ikan','Kos membesarkan 1 kg ikan'],s_good:['A good asking price (+20%)','Harga tawar yang baik (+20%)','Harga tawaran yang baik (+20%)'],
+s_ok:['Your price is above your cost. Good.','Harga Anda di atas biaya. Bagus.','Harga anda melebihi kos. Bagus.'],s_low:['Your price is below your cost. You lose money at this price.','Harga Anda di bawah biaya. Anda rugi dengan harga ini.','Harga anda di bawah kos. Anda rugi dengan harga ini.'],
+s2_t:['Harvest date','Tanggal panen','Tarikh tuai'],s2_sub:['Weigh 30 fish now and again 14 days ago.','Timbang 30 ikan sekarang dan 14 hari lalu.','Timbang 30 ikan sekarang dan 14 hari lalu.'],
+s_w0:['Average weight 14 days ago (g)','Berat rata-rata 14 hari lalu (g)','Purata berat 14 hari lalu (g)'],s_w1:['Average weight now (g)','Berat rata-rata sekarang (g)','Purata berat sekarang (g)'],
+s_tgt:['Target weight','Berat target','Berat sasaran'],s_exp:['Fish to sell','Ikan untuk dijual','Ikan untuk dijual'],s_ready:['Ready around','Siap sekitar','Siap sekitar'],
+s_days:['in {n} days','dalam {n} hari','dalam {n} hari'],s_now:['Ready now!','Sudah siap!','Sudah siap!'],s_slow:['Fish are not growing. Check feed and water.','Ikan tidak tumbuh. Cek pakan dan air.','Ikan tidak membesar. Semak makanan dan air.'],
+s_late:['Fish grow slower when bigger, so it may take a little longer.','Ikan tumbuh lebih lambat saat besar, jadi mungkin sedikit lebih lama.','Ikan membesar lebih perlahan bila besar, jadi mungkin sedikit lebih lama.'],
+s3_t:['Message for buyers','Pesan untuk pembeli','Mesej untuk pembeli'],s3_sub:['Fill in your details. Then copy it or send it on WhatsApp.','Isi data Anda. Lalu salin atau kirim lewat WhatsApp.','Isi butiran anda. Kemudian salin atau hantar melalui WhatsApp.'],
+s_farm:['Farm name and place','Nama dan lokasi kolam','Nama dan lokasi ladang'],s_tel:['Phone number','Nomor telepon','Nombor telefon'],s_rec:['I check feed and water every day','Saya cek pakan dan air tiap hari','Saya semak makanan dan air setiap hari'],
+s_copy:['Copy message','Salin pesan','Salin mesej'],s_copied:['Copied!','Tersalin!','Disalin!'],s_wa:['Send on WhatsApp','Kirim lewat WhatsApp','Hantar melalui WhatsApp'],
+about:['about','sekitar','kira-kira'],msg_hi:['Hello! Fresh catfish for sale 🐟','Halo! Ikan lele segar dijual 🐟','Hai! Ikan keli segar dijual 🐟'],msg_q:['Amount','Jumlah','Jumlah'],msg_sz:['Size','Ukuran','Saiz'],
+msg_pc:['{n} fish per kg','{n} ekor per kg','{n} ekor sekilo'],msg_rd:['Ready','Siap','Siap'],msg_pr:['Price','Harga','Harga'],msg_per:['per kg','per kg','sekilo'],msg_fm:['Farm','Kolam','Ladang'],msg_ct:['Contact','Hubungi','Hubungi'],
+msg_rc:['Feed and water checked every day.','Pakan dan air dicek setiap hari.','Makanan dan air disemak setiap hari.'],
+tm_t:['Meal timer','Pengatur waktu makan','Pemasa waktu makan'],
+tm_sub:['Too much feed turns into ammonia. The timer keeps meals on time and the right size.','Pakan berlebih berubah jadi amonia. Timer menjaga waktu dan jumlah makan tetap tepat.','Makanan berlebihan bertukar menjadi amonia. Pemasa menjaga waktu dan jumlah makan tetap tepat.'],
+tm_t1:['First meal','Makan pertama','Waktu makan pertama'],tm_t2:['Last meal','Makan terakhir','Waktu makan terakhir'],
+tm_alert:['🔔 Turn on alarm','🔔 Nyalakan alarm','🔔 Hidupkan penggera'],tm_alert_on:['🔔 Alarm is on','🔔 Alarm menyala','🔔 Penggera hidup'],
+tm_keep:['Keep this page open. Also set a phone alarm to be safe.','Biarkan halaman ini terbuka. Pasang juga alarm di HP agar aman.','Biarkan halaman ini terbuka. Pasang juga penggera di telefon supaya selamat.'],
+tm_next:['Next meal in','Makan berikutnya dalam','Waktu makan seterusnya dalam'],tm_now:['Time to feed now!','Saatnya memberi pakan!','Masa untuk beri makan!'],
+tm_done_all:['All meals done for today. No more feed.','Semua makan hari ini selesai. Jangan beri pakan lagi.','Semua waktu makan hari ini selesai. Jangan beri makanan lagi.'],
+tm_fed:['✅ Fed','✅ Sudah','✅ Sudah'],tm_ok:['Done','Selesai','Siap'],tm_skip:['Skipped','Terlewat','Terlepas'],
+tm_prog:['Fed today','Sudah diberi hari ini','Sudah diberi hari ini'],
+tm_early:['Too early. Extra feed turns into ammonia.','Terlalu awal. Pakan berlebih jadi amonia.','Terlalu awal. Makanan berlebihan jadi amonia.'],
+tm_watch:['Watch the fish','Perhatikan ikan','Perhatikan ikan'],tm_wleft:['left. Take out leftover feed when time is up.','lagi. Angkat sisa pakan saat waktu habis.','lagi. Ambil sisa makanan bila masa tamat.'],
+tm_q:['Time is up! How was the meal?','Waktu habis! Bagaimana makannya?','Masa tamat! Bagaimana waktu makan tadi?'],
+tm_left_tip:['Take out the leftover feed now. The next meals are made smaller.','Angkat sisa pakan sekarang. Makan berikutnya dikurangi.','Ambil sisa makanan sekarang. Waktu makan seterusnya dikurangkan.'],
+tm_none:['No meals while water is in danger.','Jangan beri pakan saat air berbahaya.','Jangan beri makanan semasa air berbahaya.'],
+tm_note:['Do not double a skipped meal.','Jangan gandakan makan yang terlewat.','Jangan gandakan waktu makan yang terlepas.'],
+tm_test:['Test ammonia 2–3 hours after the biggest meal.','Tes amonia 2–3 jam setelah makan terbesar.','Uji amonia 2–3 jam selepas waktu makan terbesar.'],
+tm_reset:['Reset today','Ulang hari ini','Ulang hari ini'],
+nt_feed:['Time to feed 🥣','Saatnya memberi pakan 🥣','Masa memberi makan 🥣'],nt_watch:['Take out leftover feed','Angkat sisa pakan','Ambil sisa makanan'],
+pv_t:['Stop ammonia before it starts','Cegah amonia sebelum muncul','Cegah amonia sebelum timbul'],
+pv1:['⏰ Use the meal timer. Small meals, same times.','⏰ Pakai timer makan. Porsi kecil, waktu sama.','⏰ Guna pemasa makan. Bahagian kecil, masa sama.'],
+pv2:['🥣 Many small meals beat one big meal.','🥣 Banyak porsi kecil lebih baik daripada satu porsi besar.','🥣 Banyak bahagian kecil lebih baik daripada satu bahagian besar.'],
+pv3:['🧹 After 10 minutes, take out feed the fish did not eat.','🧹 Setelah 10 menit, angkat pakan yang tidak dimakan.','🧹 Selepas 10 minit, ambil makanan yang tidak dimakan.'],
+pv4:['👀 Floating pellets let you see what is left over.','👀 Pelet apung membuat sisa pakan mudah terlihat.','👀 Pelet terapung memudahkan anda nampak sisa makanan.'],
+pv5:['🐟 Do not keep too many fish in one pond.','🐟 Jangan taruh terlalu banyak ikan di satu kolam.','🐟 Jangan letak terlalu banyak ikan dalam satu kolam.'],
+pv_btn:['⏰ Open meal timer','⏰ Buka timer makan','⏰ Buka pemasa makan'],
+r_t:['Weekly record','Catatan mingguan','Rekod mingguan'],
+r_sub:['Add one row each week. Red is normal until you sell your fish.','Tambahkan satu baris tiap minggu. Merah itu normal sampai ikan terjual.','Tambah satu baris setiap minggu. Merah itu biasa sehingga ikan dijual.'],
+r_wk:['Week','Minggu','Minggu'],r_feed:['Feed (kg)','Pakan (kg)','Makanan (kg)'],r_oth:['Other costs','Biaya lain','Kos lain'],r_sold:['Sold (kg)','Terjual (kg)','Terjual (kg)'],r_pr:['Price per kg','Harga per kg','Harga sekilo'],r_prof:['Profit','Untung','Untung'],r_run:['Total so far','Total sejauh ini','Jumlah setakat ini'],r_tot:['Total','Total','Jumlah'],
+r_add:['➕ Add week','➕ Tambah minggu','➕ Tambah minggu'],r_csv:['📊 Download for Excel','📊 Unduh untuk Excel','📊 Muat turun untuk Excel'],r_bk:['💾 Save backup','💾 Simpan cadangan','💾 Simpan sandaran'],r_rs:['📂 Restore backup','📂 Pulihkan cadangan','📂 Pulihkan sandaran'],r_sh:['📤 Share on WhatsApp','📤 Bagikan lewat WhatsApp','📤 Kongsi melalui WhatsApp'],
+r_empty:['No weeks yet. Tap “Add week”.','Belum ada minggu. Tekan “Tambah minggu”.','Belum ada minggu. Tekan “Tambah minggu”.'],
+r_note:['Saved automatically in this browser. It is lost if you clear browser data, change phone or use private mode. Save a backup every week.','Tersimpan otomatis di browser ini. Hilang jika data browser dihapus, ganti HP, atau memakai mode pribadi. Simpan cadangan tiap minggu.','Disimpan automatik dalam pelayar ini. Hilang jika data pelayar dipadam, tukar telefon atau guna mod peribadi. Simpan sandaran setiap minggu.'],
+r_fnote:['The feed price is taken from the Money page when you add a week.','Harga pakan diambil dari halaman Uang saat Anda menambah minggu.','Harga makanan diambil daripada halaman Wang semasa anda menambah minggu.'],
+r_nobk:['💾 No backup yet. Save one today.','💾 Belum ada cadangan. Simpan hari ini.','💾 Belum ada sandaran. Simpan hari ini.'],r_oldbk:['💾 Last backup was {n} days ago. Save a new one.','💾 Cadangan terakhir {n} hari lalu. Simpan yang baru.','💾 Sandaran terakhir {n} hari lalu. Simpan yang baru.'],
+r_nosave:['⚠️ This browser cannot save data (private mode?). Save a backup file.','⚠️ Browser ini tidak bisa menyimpan data (mode pribadi?). Simpan file cadangan.','⚠️ Pelayar ini tidak boleh menyimpan data (mod peribadi?). Simpan fail sandaran.'],
+r_ok:['Backup saved ✅','Cadangan tersimpan ✅','Sandaran disimpan ✅'],r_restored:['Restored ✅','Dipulihkan ✅','Dipulihkan ✅'],r_bad:['This file is not an elele backup.','File ini bukan cadangan elele.','Fail ini bukan sandaran elele.'],
+r_cur:['Amounts in','Jumlah dalam','Jumlah dalam'],r_del:['Delete','Hapus','Padam'],r_saved:['✅ Saved on this device','✅ Tersimpan di perangkat ini','✅ Disimpan pada peranti ini'],
+ms1:['Your fish','Ikan Anda','Ikan anda'],ms2:['What you can earn','Yang bisa Anda dapat','Yang boleh anda dapat'],ms3:['Sell your fish','Jual ikan Anda','Jual ikan anda'],s_go:['Plan harvest date and message buyers','Atur tanggal panen dan kirim pesan ke pembeli','Tetapkan tarikh tuai dan hantar mesej kepada pembeli'],g_in:['Money you get','Uang masuk','Wang masuk'],g_out:['Money you spend','Uang keluar','Wang keluar'],g_feed:['Feed','Pakan','Makanan'],g_seed:['Baby fish','Bibit','Anak ikan'],g_oth:['Other','Lain-lain','Lain-lain'],g_keep:['You keep','Anda dapat','Anda dapat'],g_lose:['You lose','Anda rugi','Anda rugi'],g_lad:['Is your price good?','Apakah harga Anda bagus?','Adakah harga anda bagus?'],g_c:['Your cost','Biaya Anda','Kos anda'],g_g:['Good price','Harga bagus','Harga bagus'],g_y:['Your price','Harga Anda','Harga anda'],g_per:['per kg','per kg','sekilo'],
+r_dead:['Dead fish','Ikan mati','Ikan mati'],
+r_deadnote:['Counting dead fish is optional. If you have no time, leave it blank and we assume 90% of your fish live.','Menghitung ikan mati itu boleh dikosongkan. Jika tidak sempat, kami anggap 90% ikan hidup.','Mengira ikan mati boleh dikosongkan. Jika tiada masa, kami anggap 90% ikan hidup.'],
+sv_t:['Fish that live','Ikan yang hidup','Ikan yang hidup'],
+sv_est:['Not counted, so we assume {n}% live.','Belum dihitung, jadi kami anggap {n}% hidup.','Belum dikira, jadi kami anggap {n}% hidup.'],
+sv_res:['About {p}% live ({a} of {n} fish).','Sekitar {p}% hidup ({a} dari {n} ikan).','Kira-kira {p}% hidup ({a} daripada {n} ikan).'],
+sv_part:['Only some weeks are counted, so the real number may be lower.','Baru sebagian minggu dihitung, jadi angka sebenarnya mungkin lebih rendah.','Baru sebahagian minggu dikira, jadi angka sebenar mungkin lebih rendah.'],
+sv_use:['Use in forecast','Pakai untuk perkiraan','Guna untuk anggaran'],
+sv_used:['Forecast updated ✅','Perkiraan diperbarui ✅','Anggaran dikemas kini ✅'],
+sv_warn:['⚠️ Week {w}: {p}% of your fish died. Check oxygen, ammonia and water now.','⚠️ Minggu {w}: {p}% ikan mati. Cek oksigen, amonia dan air sekarang.','⚠️ Minggu {w}: {p}% ikan mati. Semak oksigen, amonia dan air sekarang.'],
+sf_q:['What if I feed smarter?','Bagaimana jika saya memberi pakan lebih pintar?','Bagaimana jika saya beri makanan dengan lebih pintar?'],
+sf_what:['Smart feeding means giving feed by what the fish really eat, with a timer or a smart feeder. This is a guess, not a promise. Change the guesses under “More settings”.','Pakan pintar berarti memberi pakan sesuai yang benar-benar dimakan ikan, memakai timer atau alat pakan pintar. Ini perkiraan, bukan janji. Ubah perkiraan di “Pengaturan lain”.','Makanan pintar bermaksud memberi makanan ikut apa yang ikan benar-benar makan, dengan pemasa atau alat makanan pintar. Ini anggaran, bukan janji. Ubah anggaran di “Tetapan lain”.'],
+m_mk:['Price buyers offer today (optional)','Harga yang ditawar pembeli hari ini (boleh kosong)','Harga ditawar pembeli hari ini (boleh kosong)'],
+m_mk_h:['Blank = we show your cost + 20% as a good price.','Kosong = kami tampilkan biaya + 20% sebagai harga bagus.','Kosong = kami tunjukkan kos + 20% sebagai harga bagus.'],
+g_m:['Buyer price today','Harga pembeli hari ini','Harga pembeli hari ini'],
+r_net:['Money in − out','Masuk − keluar','Masuk − keluar'],
+gulp:['Fish gulping at the top? Oxygen is low.','Ikan megap-megap di atas? Oksigen rendah.','Ikan tercungap-cungap di atas? Oksigen rendah.'],
+m_title:['How much can I earn?','Berapa untung saya?','Berapa untung saya?'],m_sub:['See how much you can earn from raising and selling your fish.','Lihat berapa untung Anda dari memelihara dan menjual ikan.','Lihat berapa untung anda daripada memelihara dan menjual ikan.'],
+m_sell:['Selling price per kg','Harga jual per kg','Harga jual sekilo'],m_feed:['Feed price per kg','Harga pakan per kg','Harga makanan sekilo'],m_save:['Feed saved by smart feeding (%)','Pakan dihemat alat pintar (%)','Makanan dijimatkan alat pintar (%)'],
+m_more:['More settings','Pengaturan lain','Tetapan lain'],m_sr:['Out of 100 fish, how many live until harvest?','Dari 100 ikan, berapa yang hidup sampai panen?','Daripada 100 ekor ikan, berapa yang hidup sehingga tuai?'],m_sr_h:['Not sure? Use 90.','Tidak yakin? Pakai 90.','Tidak pasti? Guna 90.'],m_hw:['Weight at harvest (g)','Berat saat panen (g)','Berat semasa tuai (g)'],m_fcr:['How much feed for 1 kg of fish?','Berapa kg pakan untuk 1 kg ikan?','Berapa kg makanan untuk 1 kg ikan?'],m_fcr_h:['Example: 1.2 means 12 kg of feed makes 10 kg of fish. Not sure? Use 1.2.','Contoh: 1,2 berarti 12 kg pakan menghasilkan 10 kg ikan. Tidak yakin? Pakai 1,2.','Contoh: 1.2 bermaksud 12 kg makanan menghasilkan 10 kg ikan. Tidak pasti? Guna 1.2.'],
+m_seed:['Price per baby fish','Harga per bibit','Harga seekor anak ikan'],m_oth:['Other costs for the whole crop','Biaya lain untuk satu masa panen','Kos lain untuk satu tuaian'],m_oth_h:['Add up power, workers, water and medicine.','Jumlahkan listrik, pekerja, air dan obat.','Jumlahkan elektrik, pekerja, air dan ubat.'],m_sg:['With smart feeding, how many MORE fish out of 100 would live?','Dengan pakan pintar, berapa ekor LEBIH banyak dari 100 yang hidup?','Dengan makanan pintar, berapa ekor LEBIH banyak daripada 100 yang hidup?'],m_sg_h:['Not sure? Use 3. Put 0 if smart feeding will not save fish.','Tidak yakin? Pakai 3. Isi 0 jika pakan pintar tidak akan menyelamatkan ikan.','Tidak pasti? Guna 3. Isi 0 jika makanan pintar tidak akan menyelamatkan ikan.'],m_pr:['Better price for even fish (%)','Harga lebih baik untuk ikan seragam (%)','Harga lebih baik untuk ikan seragam (%)'],
+m_now:['Now','Sekarang','Sekarang'],m_smart:['Smart feeding','Pakan pintar','Makanan pintar'],m_inc:['Income','Pendapatan','Pendapatan'],m_cost:['Cost','Biaya','Kos'],m_prof:['Profit','Untung','Untung'],
+m_extra:['Extra money per crop','Tambahan uang tiap panen','Tambahan wang setiap tuaian'],m_note:['These are guesses. Check with your own records.','Ini hanya perkiraan. Cek dengan catatan Anda sendiri.','Ini hanya anggaran. Semak dengan rekod anda sendiri.'],
+ideas_sub:['Simple ways an app can help farmers.','Cara sederhana aplikasi membantu petani.','Cara mudah aplikasi membantu petani.'],
+g1:['More fish','Lebih banyak ikan','Lebih banyak ikan'],g2:['Better fish','Ikan lebih bagus','Ikan lebih bermutu'],g3:['More money','Lebih banyak uang','Lebih banyak wang'],g4:['Stronger community','Komunitas lebih kuat','Komuniti lebih kukuh'],
+i11:['Feed only what fish eat','Beri pakan sesuai yang dimakan ikan','Beri makanan ikut apa yang ikan makan'],i12:['Count dead fish every day','Hitung ikan mati tiap hari','Kira ikan mati setiap hari'],i13:['Know the best day to harvest','Tahu hari panen terbaik','Tahu hari tuai terbaik'],
+i21:['Phone alert when water is bad','Peringatan HP saat air buruk','Amaran telefon bila air tidak baik'],i22:['Weigh fish every 2 weeks','Timbang ikan tiap 2 minggu','Timbang ikan setiap 2 minggu'],i23:['Sort big and small fish','Pisahkan ikan besar dan kecil','Asingkan ikan besar dan kecil'],
+i31:['See feed cost for each crop','Lihat biaya pakan tiap panen','Lihat kos makanan setiap tuaian'],i32:['Compare feed prices near you','Bandingkan harga pakan di sekitar','Banding harga makanan berhampiran'],i33:['Find buyers before harvest','Cari pembeli sebelum panen','Cari pembeli sebelum tuai'],
+i41:['Neighbours buy feed together','Tetangga beli pakan bersama','Jiran beli makanan bersama'],i42:['Sell together to big buyers','Jual bersama ke pembeli besar','Jual bersama kepada pembeli besar'],i43:['Share tools and tips','Berbagi alat dan tips','Kongsi alat dan petua'],
+src:['Where this comes from','Sumber informasi','Sumber maklumat'],
+c_sub:['Tick each job when it is done.','Centang tiap tugas yang sudah selesai.','Tanda setiap tugasan yang sudah siap.'],c_done:['done','selesai','siap'],c_reset:['Start again','Mulai ulang','Mula semula'],
+cd:['Every day','Setiap hari','Setiap hari'],cw:['Every week','Setiap minggu','Setiap minggu'],
+d1:['Look at the water colour and smell','Lihat warna dan bau air','Lihat warna dan bau air'],d2:['Check the water warmth','Cek suhu air','Semak suhu air'],d3:['Feed and watch the fish eat','Beri pakan dan lihat ikan makan','Beri makanan dan lihat ikan makan'],d4:['Take out old feed','Angkat sisa pakan','Ambil sisa makanan'],d5:['Count dead fish','Hitung ikan mati','Kira ikan mati'],d6:['Check the pump is on','Pastikan pompa menyala','Pastikan pam hidup'],
+w1:['Weigh 30 fish','Timbang 30 ikan','Timbang 30 ikan'],w2:['Clean mud from the bottom','Bersihkan lumpur dasar','Bersihkan lumpur dasar'],w3:['Change ¼ of the water if dirty','Ganti ¼ air jika kotor','Tukar ¼ air jika kotor'],w4:['Write down the feed used','Catat pakan yang dipakai','Catat makanan yang digunakan']
+};
+const LOC=['en-US','id-ID','ms-MY'],LC=['en','id','ms'];
+let L=0;try{L=+localStorage.getItem('lele-lang')||0}catch(e){}
+const t=k=>T[k][L];
+const fmt=(n,d=0)=>Number(n).toLocaleString(LOC[L],{maximumFractionDigits:d,minimumFractionDigits:d});
+const S={size:'med',temp:'ok',eat:'norm',cur:'Rp',wchk:false};let waterLevel=0;
+
+function applyStatic(){
+ document.documentElement.lang=LC[L];document.title=t('brand');
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+ document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',+b.dataset.l===L));
+}
+function setLang(l){L=l;try{localStorage.setItem('lele-lang',l)}catch(e){}
+ const pristine=!REC.rows.length&&['p_fp','p_sp','p_pp','p_oc'].every(k=>PN($(k).value)===DEF[S.cur][k]);
+ if(pristine){if(l==2&&S.cur=='Rp')setCur('RM');else if(l!=2&&S.cur=='RM')setCur('Rp')}
+ drawAll()}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(+b.dataset.l));
+
+function show(v){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===v));
+ document.querySelectorAll('.nb').forEach(b=>b.classList.toggle('on',b.dataset.v===v));window.scrollTo(0,0)}
+document.querySelectorAll('.nb').forEach(b=>b.onclick=()=>show(b.dataset.v));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+
+/* Picture choices */
+function choices(id,key,opts,cb){
+ $(id).innerHTML=opts.map(o=>'<button type="button" class="ch'+(S[key]===o[0]?' on':'')+'" data-k="'+o[0]+'"><span class="ic">'+o[1]+'</span><b>'+(o[2]in T?t(o[2]):o[2])+'</b><small>'+(o[3]?t(o[3]):'')+'</small></button>').join('');
+ $(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{S[key]=b.dataset.k;saveSettings();drawChoices();cb()});
+}
+function drawChoices(){
+ choices('c_size','size',[['small','🐟','s_small','h_small'],['med','🐟🐟','s_med','h_med'],['big','🐟🐟🐟','s_big','h_big']],calcFeed);
+ choices('c_temp','temp',[['cool','🥶','w_cool','hw_cool'],['ok','😊','w_ok','hw_ok'],['hot','🥵','w_hot','hw_hot']],calcFeed);
+ choices('c_eat','eat',[['fast','😋','e_fast'],['norm','🙂','e_norm'],['left','😟','e_left']],calcFeed);
+ choices('c_cur','cur',[['Rp','🇮🇩','Rp'],['RM','🇲🇾','RM']],()=>setCur(S.cur));
+}
+
+/* Feeding */
+function calcFeed(){
+ const n=+$('f_n').value,ex=+$('f_w').value;
+ const w=ex>0?ex:({small:20,med:90,big:200})[S.size];
+ if(!(n>0)){$('f_out').innerHTML='';PLAN=null;renderTimer();return}
+ let pct,meals,prot;
+ if(w<10){pct=6.5;meals=5;prot='35–40%'}else if(w<50){pct=4.5;meals=4;prot='32–35%'}else if(w<150){pct=3.5;meals=3;prot='30–32%'}else{pct=2.5;meals=3;prot='≈30%'}
+ const tf={cool:.7,ok:1,hot:.7}[S.temp],ef={fast:1.1,norm:1,left:.7}[S.eat],wf=[1,.7,0][waterLevel];
+ const bio=n*w/1000,daily=bio*pct/100*tf*ef*wf,per=daily*1000/meals;
+ const tmin=v=>{const a=(v||'').split(':');return a.length==2?+a[0]*60+ +a[1]:NaN};
+ let st=tmin($('f_t1').value),en=tmin($('f_t2').value);if(isNaN(st))st=420;if(isNaN(en)||en<=st)en=st+660;
+ const mins=[];for(let i=0;i<meals;i++)mins.push(Math.round((st+(en-st)*i/(meals-1))/5)*5);
+ const times=mins.map(m=>pad(Math.floor(m/60)%24)+':'+pad(m%60));
+ PLAN={stop:waterLevel==2,times:mins.map((m,i)=>({t:times[i],min:m})),per:per,daily:daily};
+ const wl=S.wchk?waterLevel+1:0;
+ let h='<div class="big">'+fmt(daily,1)+' <small>'+t('r_kg')+'</small></div>';
+ if(waterLevel==2)h+='<div class="banner c2" style="margin-top:12px">'+t('r_stop')+'</div>';
+ else h+='<div class="meals">'+times.map(x=>'<div class="meal"><i>🥣</i><b>'+x+'</b><small>'+fmt(per)+' '+t('r_each')+'</small></div>').join('')+'</div>';
+ h+='<p style="margin:6px 0">💧 '+t('r_water')+': <span class="chip c'+(wl?wl-1:0)+'">'+t('wq'+wl)+'</span><br>🥣 '+t('r_prot')+': <b>'+prot+'</b></p>'
+  +'<p class="small" style="margin:8px 0 0">'+t('tip1')+'<br>'+t('tip2')+'<br>'+t('tip3')+'</p>';
+ $('f_out').innerHTML=h;
+ renderTimer();
+}
+['f_n','f_w','f_t1','f_t2'].forEach(i=>$(i).oninput=calcFeed);
+
+/* Meal timer */
+const pad=n=>String(n).padStart(2,'0');
+const dkey=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+let FED={date:dkey(),done:{}};
+try{const x=JSON.parse(localStorage.getItem('lele-fed-v1')||'null');if(x&&x.date===dkey())FED=x}catch(e){}
+const saveFed=()=>{try{localStorage.setItem('lele-fed-v1',JSON.stringify(FED))}catch(e){}};
+let PLAN=null,watchEnd=0,watchAsk=false,ringed={},audio=null,alarmOn=false,warn='';
+const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()+d.getSeconds()/60};
+function ring(title,body){
+ try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}
+ try{if(audio){const o=audio.createOscillator(),g=audio.createGain();o.connect(g);g.connect(audio.destination);o.frequency.value=880;g.gain.value=.15;o.start();o.stop(audio.currentTime+.6)}}catch(e){}
+ try{if('Notification' in window&&Notification.permission==='granted')new Notification(title,{body:body})}catch(e){}
+}
+$('tm_alert').onclick=()=>{alarmOn=true;
+ try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume&&audio.resume()}catch(e){}
+ try{if('Notification' in window&&Notification.requestPermission)Notification.requestPermission()}catch(e){}
+ ring(t('tm_alert_on'),'');$('tm_alert').textContent=t('tm_alert_on')};
+function renderTimer(){
+ if(alarmOn)$('tm_alert').textContent=t('tm_alert_on');
+ const b=$('tm_body');
+ if(!PLAN){b.innerHTML='';return}
+ if(PLAN.stop){b.innerHTML='<div class="banner c2">🛑 '+t('tm_none')+'</div>';return}
+ const nm=nowMin(),fedG=PLAN.times.filter(x=>FED.done[x.t]).length*PLAN.per,pc=Math.min(100,fedG/Math.max(PLAN.daily,.001)*100);
+ let h='<div class="result"><div class="small" id="tm_lab"></div><div class="big" id="tm_cd" style="font-size:36px"></div><div id="tm_g" class="small"></div></div><div id="tm_wbox" style="margin-top:12px"></div>';
+ if(warn)h+='<div class="banner c1" style="margin-top:12px;font-size:16px">⚠️ '+warn+'</div>';
+ h+='<div style="margin-top:8px">'+PLAN.times.map(x=>{const d=FED.done[x.t],sk=!d&&nm-x.min>90;
+  return '<div class="trow"><span>🥣 <b>'+x.t+'</b> · '+fmt(PLAN.per)+' g</span>'+(d?'<span class="chip c0">'+t('tm_ok')+'</span>':sk?'<span class="chip c1">'+t('tm_skip')+'</span>':'<button class="plain" data-m="'+x.t+'">'+t('tm_fed')+'</button>')+'</div>'}).join('')+'</div>';
+ h+='<p style="margin:12px 0 0"><b>'+t('tm_prog')+':</b> '+fmt(fedG)+' / '+fmt(PLAN.daily*1000)+' g</p><div class="bar"><i style="width:'+pc+'%"></i></div>';
+ h+='<p class="small" style="margin:8px 0">'+t('tm_note')+'<br>'+t('tm_test')+'</p><button class="plain" id="tm_reset">'+t('tm_reset')+'</button>';
+ b.innerHTML=h;
+ b.querySelectorAll('[data-m]').forEach(x=>x.onclick=()=>{const m=PLAN.times.find(y=>y.t===x.dataset.m);
+  warn=(m.min-nowMin()>30)?t('tm_early'):'';FED.done[m.t]=true;saveFed();watchEnd=Date.now()+600000;watchAsk=false;renderTimer()});
+ $('tm_reset').onclick=()=>{FED={date:dkey(),done:{}};saveFed();ringed={};watchEnd=0;warn='';renderTimer()};
+ tick();
+}
+function tick(){
+ if(FED.date!==dkey()){FED={date:dkey(),done:{}};ringed={};saveFed();renderTimer();return}
+ if(!PLAN||PLAN.stop||!$('tm_cd'))return;
+ const nm=nowMin(),nx=PLAN.times.find(x=>!FED.done[x.t]&&nm-x.min<=90);
+ if(!nx){$('tm_lab').textContent='';$('tm_cd').textContent='✅';$('tm_g').textContent=t('tm_done_all')}
+ else if(nm>=nx.min){$('tm_lab').textContent='';$('tm_cd').textContent='🔔 '+t('tm_now');$('tm_g').textContent=fmt(PLAN.per)+' g';
+  if(!ringed[nx.t]&&nm-nx.min<=60){ringed[nx.t]=1;ring(t('nt_feed'),fmt(PLAN.per)+' g')}}
+ else{const sec=Math.round((nx.min-nm)*60),hh=Math.floor(sec/3600),mm=Math.floor(sec%3600/60),ss=sec%60;
+  $('tm_lab').textContent=t('tm_next');$('tm_cd').textContent=(hh?hh+'h ':'')+mm+'m '+pad(ss)+'s';$('tm_g').textContent=nx.t+' · '+fmt(PLAN.per)+' g'}
+ const wb=$('tm_wbox');
+ if(watchEnd){const left=watchEnd-Date.now();
+  if(left>0){const m=Math.floor(left/60000),s2=Math.floor(left%60000/1000);wb.dataset.q='';
+   wb.innerHTML='<div class="banner c1" style="font-size:16px;margin:0">👀 '+t('tm_watch')+': <b>'+m+':'+pad(s2)+'</b> '+t('tm_wleft')+'</div>'}
+  else if(!wb.dataset.q){wb.dataset.q=1;if(!watchAsk){watchAsk=true;ring(t('nt_watch'),'')}
+   wb.innerHTML='<div class="banner c0" style="font-size:16px">🔔 '+t('tm_q')+'</div><div class="choices">'+[['fast','😋','e_fast'],['norm','🙂','e_norm'],['left','😟','e_left']].map(o=>'<button type="button" class="ch" data-e="'+o[0]+'"><span class="ic">'+o[1]+'</span><b>'+t(o[2])+'</b></button>').join('')+'</div>';
+   wb.querySelectorAll('[data-e]').forEach(x=>x.onclick=()=>{S.eat=x.dataset.e;watchEnd=0;warn=S.eat=='left'?t('tm_left_tip'):'';drawChoices();calcFeed()})}}
+}
+setInterval(tick,1000);
+
+/* Water */
+const B='#C9473B',W='#E0A526',G='#2E8B57';
+function gauge(v,min,max,z){const p=x=>Math.max(0,Math.min(100,(x-min)/(max-min)*100));
+ return '<div class="gauge" style="background:linear-gradient(90deg,'+z.map(a=>a[2]+' '+p(a[0])+'% '+p(a[1])+'%').join(',')+')"><i style="left:'+p(v)+'%"></i></div>'}
+function calcWater(){
+ const ph=+$('w_ph').value,tm=+$('w_t').value,d=+$('w_do').value,nh=+$('w_nh').value;
+ const L3=(v,g,o)=>(v>=g[0]&&v<=g[1])?0:(v>=o[0]&&v<=o[1])?1:2;
+ const it=[
+ ['🧪','p_ph',ph,L3(ph,[6.5,8],[6,8.5]),'a_ph',gauge(ph,4,10,[[4,6,B],[6,6.5,W],[6.5,8,G],[8,8.5,W],[8.5,10,B]])],
+ ['🌡️','p_t',tm,L3(tm,[25,30],[23,32]),'a_t',gauge(tm,15,40,[[15,23,B],[23,25,W],[25,30,G],[30,32,W],[32,40,B]])],
+ ['🫧','p_do',d,d>=3?0:d>=2?1:2,'a_do',gauge(d,0,8,[[0,2,B],[2,3,W],[3,8,G]])],
+ ['☁️','p_nh',nh,nh<=.1?0:nh<=.3?1:2,'a_nh',gauge(nh,0,.6,[[0,.1,G],[.1,.3,W],[.3,.6,B]])]];
+ $('w_rows').innerHTML=it.map(i=>'<div class="wrow"><div class="top"><b>'+i[0]+' '+t(i[1])+': '+fmt(i[2],2)+'</b><span class="chip c'+i[3]+'">'+t('st'+i[3])+'</span></div>'+i[5]+'<p>'+(i[3]?t(i[4]+i[3]):t('a_ok'))+(i[4]=='a_nh'&&i[3]?' '+t('am_more'):'')+'</p></div>').join('');
+ waterLevel=Math.max(...it.map(i=>i[3]));
+ $('w_banner').innerHTML='<div class="banner c'+waterLevel+'">'+['✅ ','⚠️ ','🛑 '][waterLevel]+t('b'+waterLevel)+'</div>';
+ drawAmm();calcFeed();
+}
+['w_ph','w_t','w_do','w_nh'].forEach(i=>$(i).oninput=()=>{S.wchk=true;calcWater()});
+
+function drawAmm(){
+ const hi=(+$('w_nh').value)>0.1,O=[['🌿','am1','am1d',2],['🪨','am2','am2d',1],['🦠','am3','am3d',1],['🫧','am4','am4d',3]];
+ $('amm').className='card'+(hi?' amhi':'');
+ $('amm').innerHTML='<h3>'+(hi?'⚠️ ':'')+t('am_t')+'</h3><p class="small" style="margin-top:0">'+t('am_sub')+'</p><div class="banner c0" style="font-size:16px">🥣 '+t('am_first')+'</div><div class="grid g2">'+O.map(o=>'<div class="am"><span class="ic">'+o[0]+'</span><div><b>'+t(o[1])+' <span class="chip lvl">'+t('lv'+o[3])+'</span></b><p>'+t(o[2])+'</p></div></div>').join('')+'</div><h3 style="margin:18px 0 6px">🛡️ '+t('pv_t')+'</h3><ul class="pv">'+[1,2,3,4,5].map(n=>'<li>'+t('pv'+n)+'</li>').join('')+'</ul><button class="plain" id="pv_go">'+t('pv_btn')+'</button>';
+ $('pv_go').onclick=()=>show('feed');
+}
+
+/* Money */
+const MONEY=['p_n','p_pp','p_fp','p_mk','p_sp','p_oc','s_pp'];
+const PN=v=>{v=String(v==null?'':v).trim();v=(S.cur=='Rp')?v.replace(/\./g,'').replace(',','.'):v.replace(/,/g,'');return +v||0};
+const PD=v=>+String(v==null?'':v).trim().replace(',','.')||0;
+const RV=i=>MONEY.includes(i)?PN($(i).value):i=='p_fcr'?PD($(i).value):+$(i).value;
+const DEF={Rp:{p_fp:12000,p_sp:200,p_pp:24000,p_oc:1500000,p_mk:''},RM:{p_fp:3.6,p_sp:0.12,p_pp:8.5,p_oc:400,p_mk:''}};
+function setCur(c){S.cur=c;Object.entries(DEF[c]).forEach(([k,v])=>$(k).value=v);drawChoices();calcProfit()}
+function scen(N,sr,hw,fcr,fp,sp,pp,oc,prem){const kg=N*sr/100*hw/1000,cost=kg*fcr*fp+N*sp+oc,rev=kg*pp*(1+prem/100);return{rev,cost,profit:rev-cost}}
+function calcProfit(){
+ const g=RV,c=S.cur,m=x=>c+' '+fmt(x,c=='RM'?0:0);
+ const N=g('p_n'),sr=g('p_sr'),hw=g('p_hw'),fcr=g('p_fcr'),fp=g('p_fp'),sp=g('p_sp'),pp=g('p_pp'),oc=g('p_oc');
+ const A=scen(N,sr,hw,fcr,fp,sp,pp,oc,0);
+ const mk=g('p_mk'),kg=N*sr/100*hw/1000,fd=kg*fcr*fp,sd=N*sp,tot=Math.max(A.rev,A.cost,1),perkg=kg>0?A.cost/kg:0,good=perkg*1.2,ref=mk>0?mk:good,top=Math.max(ref,pp,perkg,1)*1.15,P=v=>Math.min(96,Math.max(4,v/top*100)),pl=ref>=perkg?Math.max(P(ref),Math.min(96,P(perkg)+22)):Math.min(P(ref),Math.max(4,P(perkg)-22)),sg=(v,c)=>'<i style="width:'+(v/tot*100)+'%;background:'+c+'"></i>',lg=(c,n,v)=>'<span><u style="background:'+c+'"></u>'+n+' '+m(v)+'</span>';
+ $('p_out').innerHTML='<div class="gxbig">'+(A.profit<0?'🛑 '+t('g_lose'):'💰 '+t('g_keep'))+'<b style="color:'+(A.profit<0?B:G)+'">'+m(Math.abs(A.profit))+'</b><span style="display:block;font-size:14px;color:var(--muted);font-weight:400">'+t('g_in')+' '+m(A.rev)+' − '+t('g_out')+' '+m(A.cost)+'</span></div><h3 style="font-size:14px;margin:14px 0 0">'+t('g_in')+'</h3><div class="gxb">'+sg(A.rev,G)+'</div><h3 style="font-size:14px;margin:0">'+t('g_out')+'</h3><div class="gxb">'+sg(fd,'#E0A526')+sg(sd,'#2F8FA3')+sg(oc,'#9AB6BC')+'</div><div class="gxl">'+lg('#E0A526',t('g_feed'),fd)+lg('#2F8FA3',t('g_seed'),sd)+lg('#9AB6BC',t('g_oth'),oc)+'</div><h3 style="font-size:14px;margin:6px 0 0">'+t('g_lad')+'</h3><div class="gxlad" style="--c:'+P(perkg)+'%"><div class="tr"></div><div class="mk up" style="left:'+P(perkg)+'%">'+t('g_c')+'<b>'+fmtP(perkg)+'</b></div><div class="mk up" style="left:'+pl+'%">'+t(mk>0?'g_m':'g_g')+'<b>'+fmtP(ref)+'</b></div><div class="mk dn" style="left:'+P(pp)+'%">'+t('g_y')+'<b>'+fmtP(pp)+'</b></div></div><div class="banner c'+(pp>=perkg?0:2)+'" style="font-size:16px">'+(pp>=perkg?'✅ '+t('s_ok'):'🛑 '+t('s_low'))+'</div>';
+ calcSell();
+}
+document.querySelectorAll('#money input').forEach(e=>e.oninput=calcProfit);
+
+/* Sell */
+const fmtP=x=>S.cur+' '+fmt(x,S.cur=='RM'?2:0);
+function calcSell(){
+ const g=RV;
+ if(document.activeElement!==$('s_pp'))$('s_pp').value=$('p_pp').value;
+ const N=g('p_n'),sr=g('p_sr'),hw=g('p_hw'),fcr=g('p_fcr'),fp=g('p_fp'),sp=g('p_sp'),oc=g('p_oc'),ask=g('s_pp');
+ const kg=N*sr/100*hw/1000,perkg=kg>0?(kg*fcr*fp+N*sp+oc)/kg:0;
+ const okp=ask>=perkg;
+ $('s1_out').innerHTML='<div class="grid g2" style="margin-bottom:12px"><div class="fact">💵<b>'+fmtP(perkg)+'</b><small>'+t('s_cost')+'</small></div><div class="fact">🏷️<b>'+fmtP(perkg*1.2)+'</b><small>'+t('s_good')+'</small></div></div><div class="banner c'+(okp?0:2)+'" style="font-size:16px">'+(okp?'✅ '+t('s_ok'):'🛑 '+t('s_low'))+'</div>';
+ const w0=g('s_w0'),w1=g('s_w1'),rate=(w1-w0)/14;let date=null,h='<div class="grid g2" style="margin-bottom:12px"><div class="fact">⚖️<b>'+fmt(hw)+' g</b><small>'+t('s_tgt')+'</small></div><div class="fact">🐟<b>≈ '+fmt(kg)+' kg</b><small>'+t('s_exp')+'</small></div></div>';
+ const dfmt=d=>d.toLocaleDateString(LOC[L],{day:'numeric',month:'long',year:'numeric'});
+ if(w1>=hw){date=dfmt(new Date());h+='<div class="banner c0" style="font-size:16px">✅ '+t('s_now')+'</div>'}
+ else if(!(rate>0)){h+='<div class="banner c2" style="font-size:16px">⚠️ '+t('s_slow')+'</div>'}
+ else{const days=Math.ceil((hw-w1)/rate);date=dfmt(new Date(Date.now()+days*864e5));
+  h+='<div class="banner c0" style="font-size:16px">🗓️ '+t('s_ready')+' <b>'+date+'</b> ('+t('s_days').replace('{n}',days)+')</div><p class="small" style="margin:0">'+t('s_late')+'</p>'}
+ $('s2_out').innerHTML=h;
+ const msg=[t('msg_hi'),t('msg_q')+': '+t('about')+' '+fmt(kg)+' kg',t('msg_sz')+': '+t('msg_pc').replace('{n}',hw>0?Math.round(1000/hw):0)+' ('+fmt(hw)+' g)'];
+ if(date)msg.push(t('msg_rd')+': '+date);
+ msg.push(t('msg_pr')+': '+fmtP(ask)+' '+t('msg_per'));
+ const fm=$('s_farm').value.trim(),tl=$('s_tel').value.trim();
+ if(fm)msg.push(t('msg_fm')+': '+fm);if(tl)msg.push(t('msg_ct')+': '+tl);if($('s_rec').checked)msg.push(t('msg_rc'));
+ const m=msg.join('\n');$('s_msg').textContent=m;$('s_wa').href='https://wa.me/?text='+encodeURIComponent(m);
+}
+['s_w0','s_w1','s_farm','s_tel'].forEach(i=>$(i).oninput=calcSell);$('s_rec').onchange=calcSell;
+$('s_pp').oninput=()=>{$('p_pp').value=$('s_pp').value;calcProfit()};
+$('s_copy').onclick=async()=>{const m=$('s_msg').textContent;
+ try{await navigator.clipboard.writeText(m)}catch(e){const a=document.createElement('textarea');a.value=m;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}
+ $('s_copy').textContent=t('s_copied');setTimeout(()=>{$('s_copy').textContent=t('s_copy')},1500)};
+
+/* Saving: settings + weekly record */
+const KEYS=['f_n','f_w','f_t1','f_t2','p_n','p_mk','p_sr','p_hw','p_fcr','p_fp','p_sp','p_pp','p_oc','s_w0','s_w1','s_farm','s_tel'];
+let storageOK=true,REC={cur:'',rows:[],last:0};
+try{localStorage.setItem('lele-t','1');localStorage.removeItem('lele-t')}catch(e){storageOK=false}
+function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){storageOK=false}}
+function getSet(){const o={cur:S.cur,size:S.size,temp:S.temp,eat:S.eat,v:{}};KEYS.forEach(k=>o.v[k]=$(k).value);return o}
+function saveSettings(){lsSet('lele-set-v1',getSet())}
+function applySet(o){
+ S.size=o.size||S.size;S.temp=o.temp||S.temp;S.eat=o.eat||S.eat;
+ setCur(o.cur==='RM'?'RM':'Rp');
+ Object.entries(o.v||{}).forEach(([k,v])=>{if(KEYS.includes(k)&&$(k))$(k).value=v});
+ saveSettings();
+}
+document.addEventListener('input',saveSettings);
+{const r=lsGet('lele-rec-v1');if(r&&Array.isArray(r.rows))REC=r}
+const saveRec=()=>lsSet('lele-rec-v1',REC);
+const rcur=()=>REC.cur||S.cur,fmR=x=>rcur()+' '+fmt(x,rcur()=='RM'?2:0),rprof=r=>r.s*r.p-r.f*r.fp-r.o;
+function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function flash(id,msgKey,key){$(id).textContent=t(msgKey);setTimeout(()=>{$(id).textContent=t(key)},1800)}
+
+function renderRec(){
+ const rows=REC.rows;
+ $('r_empty').style.display=rows.length?'none':'block';
+ $('r_cur').textContent=rows.length?t('r_cur')+' '+rcur():'';
+ if(!rows.length){$('r_tbl').innerHTML='';updateRec();return}
+ $('r_tbl').innerHTML='<thead><tr><th>'+t('r_wk')+'</th><th>'+t('r_feed')+'</th><th>'+t('r_oth')+'</th><th>'+t('r_sold')+'</th><th>'+t('r_pr')+'</th><th>'+t('r_dead')+'</th><th>'+t('r_run')+'</th><th>'+t('r_net')+'</th><th></th></tr></thead><tbody>'
+ +rows.map((r,i)=>'<tr><td><b>'+(i+1)+'</b></td>'+['f','o','s','p','d'].map(k=>'<td><input type="text" inputmode="decimal" data-r="'+i+'" data-k="'+k+'" value="'+(r[k]==null?'':r[k])+'"'+(k=='d'?' placeholder="?"':'')+'></td>').join('')+'<td id="rc'+i+'"></td><td id="rp'+i+'"></td><td><button class="plain" data-del="'+i+'" aria-label="'+t('r_del')+'">✕</button></td></tr>').join('')
+ +'</tbody><tfoot><tr><th>'+t('r_tot')+'</th><th id="rt_f"></th><th id="rt_o"></th><th id="rt_s"></th><th id="rt_p"></th><th id="rt_d"></th><th id="rt_r" colspan="3"></th></tr></tfoot>';
+ updateRec();
+}
+function updateRec(){
+ let run=0,tf=0,to=0,ts=0,ti=0;const ps=[];
+ REC.rows.forEach((r,i)=>{const p=rprof(r);run+=p;tf+=r.f;to+=r.o;ts+=r.s;ti+=r.s*r.p;ps.push(p);
+  const a=$('rp'+i),b=$('rc'+i);if(a){a.innerHTML='<b style="color:'+(p<0?B:G)+'">'+fmR(p)+'</b>';b.textContent=fmR(run)}});
+ if($('rt_f')){$('rt_f').textContent=fmt(tf,1);$('rt_o').textContent=fmR(to);$('rt_s').textContent=fmt(ts,1);$('rt_p').textContent=ts>0?fmR(ti/ts):'';$('rt_r').innerHTML='<b style="color:'+(run<0?B:G)+'">'+t('r_prof')+': '+fmR(run)+'</b>'}
+ const sh=v=>v===0?'0':Math.abs(v)>=1000?(Math.round(v/100)/10).toString().replace(/\.0$/,'')+'k':String(Math.round(v));
+ let svg='';
+ if(ps.length){
+  const pm=Math.max(0,...ps),nm=Math.max(0,...ps.map(p=>-p)),rg=(pm+nm)||1000,raw=rg/4,mg=Math.pow(10,Math.floor(Math.log10(raw))),nr=raw/mg,st=(nr<=1?1:nr<=2?2:nr<=5?5:10)*mg,
+  top=Math.max(st,Math.ceil(pm/st)*st),bot=Math.min(0,Math.floor(-nm/st)*st),
+  n=ps.length,W=Math.max(320,60+n*56),H=240,L=50,R=10,T=22,Bm=30,pw=W-L-R,ph=H-T-Bm,
+  Y=v=>T+(top-v)/(top-bot)*ph,sl=pw/n,bw=Math.min(40,sl*0.6);
+  let g='';
+  for(let v=bot;v<=top+1e-9;v+=st){const y=Y(v);g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="'+(v===0?'#6b7f7a':'#d5e2de')+'" stroke-width="'+(v===0?1.5:1)+'"/><text x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#6b7f7a">'+sh(v)+'</text>'}
+  ps.forEach((p,i)=>{const cx=L+sl*i+sl/2,y0=Y(0),y1=Y(p),yy=Math.min(y0,y1),hh=Math.max(2,Math.abs(y1-y0));
+   g+='<rect x="'+(cx-bw/2)+'" y="'+(p>=0?y0-hh:y0)+'" width="'+bw+'" height="'+hh+'" rx="4" fill="'+(p<0?B:G)+'"/>'
+   +'<text x="'+cx+'" y="'+(p>=0?y0-hh-5:y0+hh+13)+'" text-anchor="middle" font-size="11" font-weight="700" fill="'+(p<0?B:G)+'">'+sh(p)+'</text>'
+   +'<text x="'+cx+'" y="'+(H-10)+'" text-anchor="middle" font-size="12" fill="#6b7f7a">W'+(i+1)+'</text>'});
+  svg='<div style="overflow-x:auto"><svg viewBox="0 0 '+W+' '+H+'" style="width:100%;min-width:'+W+'px;max-width:760px;display:block;margin:12px 0 4px" role="img" aria-label="Weekly profit">'+g+'</svg></div>';
+ }
+ $('r_chart').innerHTML=svg;
+ let w='';
+ if(!storageOK)w+='<div class="banner c1" style="font-size:16px">'+t('r_nosave')+'</div>';
+ if(REC.rows.length){const d=REC.last?Math.floor((Date.now()-REC.last)/864e5):-1;
+  if(d<0)w+='<div class="banner c1" style="font-size:16px">'+t('r_nobk')+'</div>';else if(d>=7)w+='<div class="banner c1" style="font-size:16px">'+t('r_oldbk').replace('{n}',d)+'</div>'}
+ $('r_warn').innerHTML=w;
+ $('r_saved').textContent=storageOK?t('r_saved'):'';
+ const L2=[t('r_t')+' 📒 ('+rcur()+')'];let rr=0;REC.rows.forEach((r,i)=>{const p=rprof(r);rr+=p;L2.push(t('r_wk')+' '+(i+1)+': '+t('r_prof')+' '+fmR(p))});L2.push(t('r_tot')+': '+fmR(rr));
+ $('r_sh').href='https://wa.me/?text='+encodeURIComponent(L2.join('\n'));
+ updateSurv();
+}
+function updateSurv(){
+ const rows=REC.rows,box=$('r_surv'),rd=$('rt_d');
+ const cn=rows.filter(r=>r.d!=null),dead=cn.reduce((a,r)=>a+r.d,0);
+ if(rd)rd.textContent=cn.length?fmt(dead):'–';
+ if(!rows.length){box.innerHTML='';return}
+ const N=PN($('p_n').value);
+ let h='<div style="background:#F4FBFA;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px"><b>🐟 '+t('sv_t')+'</b><br>',pct=0;
+ if(!cn.length)h+=t('sv_est').replace('{n}',90);
+ else{const al=Math.max(0,N-dead);pct=N>0?Math.round(al/N*100):0;
+  h+=t('sv_res').replace('{p}',pct).replace('{a}',fmt(al)).replace('{n}',fmt(N));
+  if(cn.length<rows.length)h+='<br><span class="small">'+t('sv_part')+'</span>';
+  h+='<div style="margin-top:8px"><button class="plain" id="sv_use">'+t('sv_use')+'</button></div>'}
+ let last=-1;rows.forEach((r,i)=>{if(r.d!=null)last=i});
+ if(last>=0&&N>0&&rows[last].d/N*100>2)h+='<div class="banner c2" style="font-size:16px;margin:10px 0 0">'+t('sv_warn').replace('{w}',last+1).replace('{p}',Math.round(rows[last].d/N*100))+'</div>';
+ h+='<p class="small" style="margin:8px 0 0">'+t('r_deadnote')+'</p></div>';
+ box.innerHTML=h;
+ const b=$('sv_use');if(b)b.onclick=()=>{$('p_sr').value=Math.min(100,Math.max(1,pct));$('p_sr').dispatchEvent(new Event('input',{bubbles:true}));flash('sv_use','sv_used','sv_use')};
+}
+$('r_add').onclick=()=>{if(!REC.rows.length)REC.cur=S.cur;const same=REC.cur===S.cur;
+ REC.rows.push({f:0,o:0,s:0,p:same?(PN($('p_pp').value)):0,fp:same?(PN($('p_fp').value)):0});saveRec();renderRec()};
+$('r_tbl').addEventListener('input',e=>{const x=e.target;if(x.dataset.r===undefined)return;REC.rows[+x.dataset.r][x.dataset.k]=x.dataset.k==='d'?(x.value===''?null:Math.max(0,PD(x.value))):((x.dataset.k==='o'||x.dataset.k==='p')?Math.max(0,PN(x.value)):Math.max(0,PD(x.value)));saveRec();updateRec()});
+$('r_tbl').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;REC.rows.splice(+b.dataset.del,1);if(!REC.rows.length)REC.cur='';saveRec();renderRec()});
+$('r_csv').onclick=()=>{let run=0;const hd=[t('r_wk'),t('r_feed'),t('r_oth'),t('r_sold'),t('r_pr'),t('r_dead'),t('r_prof'),t('r_run')+' ('+rcur()+')'];
+ const lines=[hd.join(',')].concat(REC.rows.map((r,i)=>{const p=rprof(r);run+=p;return [i+1,r.f,r.o,r.s,r.p,r.d==null?'':r.d,p,run].join(',')}));
+ dl('elele-weekly-'+dkey()+'.csv','\ufeff'+lines.join('\r\n'),'text/csv;charset=utf-8')};
+$('r_bk').onclick=()=>{REC.last=Date.now();saveRec();dl('elele-backup-'+dkey()+'.json',JSON.stringify({app:'elele',v:1,rec:REC,set:getSet()}),'application/json');updateRec();flash('r_bk','r_ok','r_bk')};
+$('r_rs').onclick=()=>$('r_file').click();
+$('r_file').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();
+ rd.onload=()=>{try{const o=JSON.parse(rd.result);if(o.app!=='elele'||!o.rec||!Array.isArray(o.rec.rows))throw 0;
+  REC={cur:o.rec.cur||'',last:+o.rec.last||0,rows:o.rec.rows.map(r=>({f:+r.f||0,o:+r.o||0,s:+r.s||0,p:+r.p||0,fp:+r.fp||0,d:(r.d==null||r.d==='')?null:+r.d}))};
+  saveRec();if(o.set)applySet(o.set);drawAll();flash('r_rs','r_restored','r_rs')}catch(x){alert(t('r_bad'))}};
+ rd.readAsText(f);e.target.value=''};
+
+/* Ideas */
+function drawIdeas(){
+ const G4=[['🐟','g1','i1'],['⭐','g2','i2'],['💰','g3','i3'],['🤝','g4','i4']];
+ $('idea_grid').innerHTML=G4.map(g=>'<div class="card"><div class="gh"><span>'+g[0]+'</span><h3 style="margin:0">'+t(g[1])+'</h3></div><ul>'+[1,2,3].map(n=>'<li>'+t(g[2]+n)+'</li>').join('')+'</ul></div>').join('');
+}
+
+/* Checklist */
+const TASKS=[['cd',['d1','d2','d3','d4','d5','d6']],['cw',['w1','w2','w3','w4']]],KEY='lele-checks-v2';
+let ticks={};try{ticks=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ticks))}catch(e){}}
+function drawChecks(){let tot=0,done=0;
+ $('c_list').innerHTML=TASKS.map(g=>'<h3 style="margin:14px 0 2px;font-size:18px">'+t(g[0])+'</h3>'+g[1].map(k=>{tot++;if(ticks[k])done++;return '<label class="check" style="margin:0"><input type="checkbox" data-id="'+k+'"'+(ticks[k]?' checked':'')+'><span>'+t(k)+'</span></label>'}).join('')).join('');
+ $('c_txt').textContent=done+' / '+tot+' '+t('c_done');$('c_bar').style.width=(done/tot*100)+'%';
+ document.querySelectorAll('#c_list input').forEach(c=>c.onchange=()=>{ticks[c.dataset.id]=c.checked;save();drawChecks()});
+}
+$('c_reset').onclick=()=>{ticks={};save();drawChecks()};
+
+function drawAll(){applyStatic();drawChoices();drawIdeas();drawChecks();calcWater();calcProfit();renderRec()}
+{const sv=lsGet('lele-set-v1');if(sv)applySet(sv);else{S.cur=L==2?'RM':'Rp';setCur(S.cur)}}
+drawAll();
+</script>
+</body>
+</html>
